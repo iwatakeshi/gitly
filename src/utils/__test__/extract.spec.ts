@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { existsSync, rmSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { after, afterEach, beforeEach, describe, it } from 'node:test'
 
@@ -103,5 +103,35 @@ describe('utils/extract', () => {
     const path = await extract(join(here, 'dummy'), destination, options)
     assert.equal(existsSync(path), false)
     assert.ok(!path)
+  })
+
+  it('should apply an extract filter', async () => {
+    const source = await download('lukeed/gittar#v0.1.1', options)
+    let seen = 0
+    const path = await extract(source, destination, {
+      ...options,
+      extract: {
+        filter(entryPath) {
+          seen += 1
+          return !entryPath.endsWith('.md')
+        },
+      },
+    })
+
+    assert.ok(seen > 0)
+    assert.equal(existsSync(join(path, 'package.json')), true)
+    const files = readdirSync(path, { recursive: true }).map(String)
+    assert.equal(
+      files.some((file) => file.endsWith('.md')),
+      false
+    )
+  })
+
+  it('should return an empty string when the archive cannot be read', async () => {
+    const source = join(here, 'output', 'extract', 'bad.tar.gz')
+    mkdirSync(join(here, 'output', 'extract'), { recursive: true })
+    writeFileSync(source, 'not a tarball')
+    const path = await extract(source, destination, options)
+    assert.equal(path, '')
   })
 })

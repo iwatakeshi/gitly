@@ -148,4 +148,15 @@ describe('utils/parse', () => {
       } as URLInfo
     )
   })
+
+  it('should reject a url stuffed with zeros', () => {
+    assert.throws(() => parse('0'.repeat(26)), /Invalid argument/)
+  })
+
+  it('should reject a host stuffed with zeros', () => {
+    assert.throws(
+      () => parse('owner/repo', { host: '0'.repeat(26) }),
+      /Invalid argument/
+    )
+  })
 })

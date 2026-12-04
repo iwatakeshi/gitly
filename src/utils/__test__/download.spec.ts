@@ -31,6 +31,9 @@ describe('utils/download (no cache)', () => {
     const path = await download('lukeed/gittar', options)
     assert.ok(path)
     assert.equal(existsSync(path), true)
+    const again = await download('lukeed/gittar', options)
+    assert.equal(again, path)
+    assert.equal(existsSync(again), true)
   })
 
   it('should download "lukeed/gittar#v0.1.1"', async () => {

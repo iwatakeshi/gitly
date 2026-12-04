@@ -33,7 +33,7 @@ export default async function clone(
   const directory = archivePath.replace(/\.tar\.gz$/, '')
   let order: (() => Promise<boolean | string>)[] = []
 
-  const local = async () => exists(`${archivePath}.tar.gz`)
+  const local = async () => exists(archivePath)
   const remote = async () => {
     // If the repository is cached, remove the old cache
     if (await exists(archivePath)) {

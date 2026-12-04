@@ -1,25 +1,30 @@
-import exists from '../exists'
-import clone from '../clone'
-import shelljs from 'shelljs'
+import assert from 'node:assert/strict'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
+import { after, before, describe, it } from 'node:test'
 
-const { rm } = shelljs
+import clone from '../clone'
+import exists from '../exists'
+
+const here = import.meta.dirname
+const rm = (target: string) =>
+  rmSync(target, { recursive: true, force: true })
 
 describe('utils/clone', () => {
   const options = {
-    temp: join(__dirname, 'output', 'clone'),
-    backend: 'git' as 'git' | 'axios',
-    throws: true
+    temp: join(here, 'output', 'clone'),
+    backend: 'git' as const,
+    throws: true,
   }
-  beforeAll(() => {
-    rm('-rf', join(__dirname, 'output', 'clone'))
+  before(() => {
+    rm(join(here, 'output', 'clone'))
   })
 
-  afterAll(() => {
-    rm('-rf', join(__dirname, 'output', 'clone'))
+  after(() => {
+    rm(join(here, 'output', 'clone'))
   })
   it('should clone the repository', async () => {
     const result = await clone('iwatakeshi/gitly', options)
-    expect(await exists(result)).toBe(true)
+    assert.equal(await exists(result), true)
   })
 })

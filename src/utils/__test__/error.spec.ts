@@ -1,3 +1,6 @@
+import assert from 'node:assert/strict'
+import { describe, it } from 'node:test'
+
 import {
   GitlyDownloadError,
   GitlyErrorType,
@@ -10,36 +13,36 @@ describe('utils/error', () => {
   describe('GitlyFetchError', () => {
     it('should return an instance', () => {
       const error = new GitlyFetchError('message')
-      expect(error.message).toBe('[gitly:fetch]: message')
-      expect(error.code).toBe(-1)
-      expect(error.type).toBe(GitlyErrorType.Fetch)
+      assert.equal(error.message, '[gitly:fetch]: message')
+      assert.equal(error.code, -1)
+      assert.equal(error.type, GitlyErrorType.Fetch)
     })
   })
 
   describe('GitlyExtractError', () => {
     it('should return an instance', () => {
       const error = new GitlyExtractError('message')
-      expect(error.message).toBe('[gitly:extract]: message')
-      expect(error.code).toBe(-1)
-      expect(error.type).toBe(GitlyErrorType.Extract)
+      assert.equal(error.message, '[gitly:extract]: message')
+      assert.equal(error.code, -1)
+      assert.equal(error.type, GitlyErrorType.Extract)
     })
   })
 
   describe('GitlyDownloadError', () => {
     it('should return an instance', () => {
       const error = new GitlyDownloadError('message', 402)
-      expect(error.message).toBe('[gitly:download]: message')
-      expect(error.code).toBe(402)
-      expect(error.type).toBe(GitlyErrorType.Download)
+      assert.equal(error.message, '[gitly:download]: message')
+      assert.equal(error.code, 402)
+      assert.equal(error.type, GitlyErrorType.Download)
     })
   })
 
   describe('GitlyUnknownError', () => {
     it('should return an instance', () => {
       const error = new GitlyUnknownError('message', 402)
-      expect(error.message).toBe('[gitly:unknown]: message')
-      expect(error.code).toBe(402)
-      expect(error.type).toBe(GitlyErrorType.Unknown)
+      assert.equal(error.message, '[gitly:unknown]: message')
+      assert.equal(error.code, 402)
+      assert.equal(error.type, GitlyErrorType.Unknown)
     })
   })
 })

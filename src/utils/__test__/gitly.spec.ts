@@ -1,27 +1,32 @@
+import assert from 'node:assert/strict'
+import { rmSync } from 'node:fs'
 import { join } from 'node:path'
-import gitly from '../gitly'
-import exists from '../exists'
-import shelljs from 'shelljs'
+import { afterEach, beforeEach, describe, it } from 'node:test'
 
-const { rm } = shelljs
+import exists from '../exists'
+import gitly from '../gitly'
+
+const here = import.meta.dirname
+const rm = (target: string) =>
+  rmSync(target, { recursive: true, force: true })
 
 describe('gitly', () => {
-  const destination = join(__dirname, 'output', 'gitly')
+  const destination = join(here, 'output', 'gitly')
   const options = {
-    temp: join(__dirname, 'output', 'gitly'),
+    temp: join(here, 'output', 'gitly'),
   }
 
   beforeEach(() => {
-    rm('-rf', join(__dirname, 'output', 'gitly'))
+    rm(join(here, 'output', 'gitly'))
   })
   afterEach(() => {
-    rm('-rf', destination)
+    rm(destination)
   })
 
   it('should clone the repository using axios', async () => {
     const result = await gitly('lukeed/gittar', destination, options)
-    expect(await exists(result[0])).toBe(true)
-    expect(await exists(result[1])).toBe(true)
+    assert.equal(await exists(result[0]), true)
+    assert.equal(await exists(result[1]), true)
   })
 
   it('should clone the repository using git', async () => {
@@ -29,7 +34,7 @@ describe('gitly', () => {
       ...options,
       backend: 'git',
     })
-    expect(await exists(result[0])).toBe(true)
-    expect(await exists(result[1])).toBe(true)
+    assert.equal(await exists(result[0]), true)
+    assert.equal(await exists(result[1]), true)
   })
 })

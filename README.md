@@ -2,6 +2,13 @@
 
 An API to download and/or extract git repositories.
 
+Requires Node.js 22 or newer.
+
+## Breaking changes in 4.0.0
+
+- Requires Node.js 22 or newer.
+- The extract filter entry is a tar 8 `ReadEntry`. Read its body with `entry.bytes()`, `entry.text()`, or `entry.body`.
+
 [![Node CI](https://github.com/iwatakeshi/gitly/workflows/Node%20CI/badge.svg)](https://github.com/iwatakeshi/gitly/actions?query=workflow%3A%22Node+CI%22)
 [![Version](https://img.shields.io/npm/v/gitly.svg)](https://www.npmjs.com/package/gitly)
 [![codecov](https://codecov.io/gh/iwatakeshi/gitly/branch/master/graph/badge.svg)](https://codecov.io/gh/iwatakeshi/gitly)
@@ -83,7 +90,7 @@ interface GitlyOptions {
     /**
      * Extend the extract filtering method for the 'tar' library
      */
-    filter?(path: string, stat: FileStat): boolean
+    filter?(path: string, entry: Stats | ReadEntry): boolean
   }
   /**
    * Set the request headers (default: undefined)

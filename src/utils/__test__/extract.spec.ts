@@ -1,53 +1,54 @@
-import { existsSync } from 'node:fs'
+import assert from 'node:assert/strict'
+import { existsSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
-import shelljs from 'shelljs'
+import { after, afterEach, beforeEach, describe, it } from 'node:test'
 
 import download from '../download'
 import extract from '../extract'
 
-const { rm } = shelljs
+const here = import.meta.dirname
+const rm = (target: string) =>
+  rmSync(target, { recursive: true, force: true })
 
 describe('utils/extract', () => {
-  const destination = join(__dirname, 'output', 'extract')
+  const destination = join(here, 'output', 'extract')
   const options = {
-    temp: join(__dirname, 'output', 'extract', '.gitcopy'),
+    temp: join(here, 'output', 'extract', '.gitcopy'),
   }
 
   beforeEach(() => {
-    rm('-rf', join(__dirname, 'output', 'extract', '.gitcopy'))
+    rm(join(here, 'output', 'extract', '.gitcopy'))
   })
   afterEach(() => {
-    rm('-rf', destination)
+    rm(destination)
   })
 
-  afterAll(() => {
-    rm('-rf', join(__dirname, 'output', 'extract'))
+  after(() => {
+    rm(join(here, 'output', 'extract'))
   })
 
   it('should extract "lukeed/gittar"', async () => {
-    // tslint:disable-next-line: no-floating-promises
     const path = await download('lukeed/gittar', options)
-    expect(path).toBeTruthy()
-    expect(existsSync(path)).toBe(true)
+    assert.ok(path)
+    assert.equal(existsSync(path), true)
   })
 
   it('should extract "lukeed/gittar#v0.1.1"', async () => {
-    // tslint:disable-next-line: no-floating-promises
     const source = await download('lukeed/gittar#v0.1.1', options)
     const path = await extract(source, destination, options)
-    expect(existsSync(source)).toBe(true)
-    expect(source).toBeTruthy()
-    expect(existsSync(path)).toBe(true)
-    expect(path).toBeTruthy()
+    assert.equal(existsSync(source), true)
+    assert.ok(source)
+    assert.equal(existsSync(path), true)
+    assert.ok(path)
   })
 
   it('should extract "https://github.com/lukeed/gittar"', async () => {
     const source = await download('https://github.com/lukeed/gittar', options)
     const path = await extract(source, destination, options)
-    expect(existsSync(source)).toBe(true)
-    expect(source).toBeTruthy()
-    expect(existsSync(path)).toBe(true)
-    expect(path).toBeTruthy()
+    assert.equal(existsSync(source), true)
+    assert.ok(source)
+    assert.equal(existsSync(path), true)
+    assert.ok(path)
   })
 
   it('should extract "https://github.com/lukeed/gittar#v0.1.1"', async () => {
@@ -56,51 +57,51 @@ describe('utils/extract', () => {
       options
     )
     const path = await extract(source, destination, options)
-    expect(existsSync(source)).toBe(true)
-    expect(source).toBeTruthy()
-    expect(existsSync(path)).toBe(true)
-    expect(path).toBeTruthy()
+    assert.equal(existsSync(source), true)
+    assert.ok(source)
+    assert.equal(existsSync(path), true)
+    assert.ok(path)
   })
 
   it('should extract "github.com/lukeed/gittar"', async () => {
     const source = await download('github.com/lukeed/gittar', options)
     const path = await extract(source, destination, options)
-    expect(existsSync(source)).toBe(true)
-    expect(source).toBeTruthy()
-    expect(existsSync(path)).toBe(true)
-    expect(path).toBeTruthy()
+    assert.equal(existsSync(source), true)
+    assert.ok(source)
+    assert.equal(existsSync(path), true)
+    assert.ok(path)
   })
 
   it('should extract "github.com/lukeed/gittar#v0.1.1"', async () => {
     const source = await download('github.com/lukeed/gittar#v0.1.1', options)
     const path = await extract(source, destination, options)
-    expect(existsSync(source)).toBe(true)
-    expect(source).toBeTruthy()
-    expect(existsSync(path)).toBe(true)
-    expect(path).toBeTruthy()
+    assert.equal(existsSync(source), true)
+    assert.ok(source)
+    assert.equal(existsSync(path), true)
+    assert.ok(path)
   })
 
   it('should extract "github:lukeed/gittar"', async () => {
     const source = await download('github:lukeed/gittar', options)
     const path = await extract(source, destination, options)
-    expect(existsSync(source)).toBe(true)
-    expect(source).toBeTruthy()
-    expect(existsSync(path)).toBe(true)
-    expect(path).toBeTruthy()
+    assert.equal(existsSync(source), true)
+    assert.ok(source)
+    assert.equal(existsSync(path), true)
+    assert.ok(path)
   })
 
   it('should extract "github:lukeed/gittar#v0.1.1"', async () => {
     const source = await download('github:lukeed/gittar#v0.1.1', options)
     const path = await extract(source, destination, options)
-    expect(existsSync(source)).toBe(true)
-    expect(source).toBeTruthy()
-    expect(existsSync(path)).toBe(true)
-    expect(path).toBeTruthy()
+    assert.equal(existsSync(source), true)
+    assert.ok(source)
+    assert.equal(existsSync(path), true)
+    assert.ok(path)
   })
 
   it('should error and return an empty string when extraction fails', async () => {
-    const path = await extract(join(__dirname, 'dummy'), destination, options)
-    expect(existsSync(path)).toBe(false)
-    expect(path).toBeFalsy()
+    const path = await extract(join(here, 'dummy'), destination, options)
+    assert.equal(existsSync(path), false)
+    assert.ok(!path)
   })
 })

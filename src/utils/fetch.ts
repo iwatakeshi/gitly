@@ -1,4 +1,5 @@
-import axios, { AxiosProxyConfig } from 'axios'
+import axios from 'axios'
+import type { AxiosProxyConfig } from 'axios'
 import * as stream from 'node:stream'
 import { promisify } from 'node:util'
 

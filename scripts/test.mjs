@@ -4,7 +4,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const register = fileURLToPath(new URL('./register.mjs', import.meta.url))
+const register = new URL('./register.mjs', import.meta.url).href
 
 async function specFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true })

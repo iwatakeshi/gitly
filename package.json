@@ -1,6 +1,6 @@
 {
   "name": "gitly",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "An API to download and/or extract git repositories",
   "type": "module",
   "main": "./dist/main.js",
